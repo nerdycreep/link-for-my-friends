@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Fairy Garden, 2027</title>
+<title>Pretty Little Wishes</title>
 <meta name="claude:search" content="An interactive pink fairy New Year card. Tap the jar, open three 3D flowers, make a wish, watch fireworks and open a sealed letter.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=La+Belle+Aurore&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -12,15 +12,15 @@ body{height:100vh;height:100dvh;overflow:hidden;font-family:Quicksand,sans-serif
 background:linear-gradient(#8e6bbf,#e79ac4 48%,#ffd3dc 80%,#ffeede)}
 canvas{position:fixed;inset:0;touch-action:none}
 h1{position:fixed;top:5vh;left:16px;right:16px;text-align:center;font:400 clamp(34px,10vw,56px)/1.15 'Great Vibes',cursive;color:#fff;text-shadow:0 0 18px #ff69b4}
-#panel{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92%,420px);max-height:56vh;overflow:auto;text-align:center;line-height:1.7;
+#panel{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92%,420px);max-height:56vh;overflow:auto;text-align:center;line-height:1.7;
 padding:18px;border-radius:28px;background:#fff6fae0;border:1px solid #e8c27a;box-shadow:0 10px 34px #8b3a7a55}
 h2{font:400 28px 'Great Vibes',cursive}
 button,a{display:inline-block;margin-top:12px;padding:12px 22px;border:0;border-radius:30px;font:700 15px Quicksand,sans-serif;color:#fff;background:linear-gradient(120deg,#f06aab,#b77ad8);text-decoration:none;cursor:pointer}
 input{width:100%;margin-top:10px;padding:12px;border-radius:20px;border:1px solid #e8a9cb;font:500 16px Quicksand,sans-serif;text-align:center}
-#panel{backdrop-filter:blur(8px);box-shadow:0 0 0 5px #ffffff40,0 12px 40px #8b3a7a66;animation:up .5s}
+#panel{box-shadow:0 0 0 5px #ffffff40,0 12px 40px #8b3a7a66;animation:up .5s}
 @keyframes up{from{opacity:0;translate:0 20px}}
 #moon{position:fixed;right:9%;top:17vh;width:74px;height:74px;border-radius:50%;box-shadow:-16px 10px 0 0 #fff3d6;filter:drop-shadow(0 0 16px #ffe7b0);rotate:-10deg}
-#stars{position:fixed;inset:0 0 40%;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 70% 60%,#fff,#0000),radial-gradient(2px 2px at 45% 15%,#fff,#0000);background-size:130px 150px,90px 110px,210px 190px;animation:tw 2.5s infinite alternate}
+#stars{position:fixed;inset:0 0 40%;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 70% 60%,#fff,#0000),radial-gradient(2px 2px at 45% 15%,#fff,#0000);background-size:130px 150px,90px 110px,210px 190px}
 @keyframes tw{to{opacity:.3}}
 @media (prefers-reduced-motion:reduce){#stars,#panel{animation:none}}
 h1{font:italic 500 clamp(30px,8.5vw,48px)/1.15 'Cormorant Garamond',serif;text-shadow:0 2px 14px #7a3b7a99}
@@ -40,24 +40,37 @@ input{border-radius:3px;font:italic 500 18px 'Cormorant Garamond',serif}
 #letter.open #seal{display:none}
 #letter.open article{display:block;animation:up .8s}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 25% at 20% 45%,#ffd1e877,#0000),radial-gradient(ellipse 55% 30% at 85% 62%,#b99ae077,#0000),radial-gradient(ellipse 70% 22% at 50% 82%,#ffe3c488,#0000)}
-body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.32;mix-blend-mode:soft-light}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.14}
 #panel,#letter article{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E")}
 #seal{filter:contrast(1.05)}
 h1,h2,#panel p{font-family:'IM Fell English',serif}
 h1 small{display:block;font:italic 26px 'IM Fell English',serif;color:#fff3df}
-h1 b{display:block;font:400 clamp(72px,24vw,120px)/1.25 'Pinyon Script',cursive;padding:0 12px;text-shadow:none;color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"),linear-gradient(105deg,#b9853f,#fff0b8 28%,#c8974c 46%,#fff8d6 64%,#b07a35) ;background-size:220px,220% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 1px #5b2a5a99);animation:foil 6s linear infinite alternate}
+h1 b{display:block;font:400 clamp(72px,24vw,120px)/1.25 'Pinyon Script',cursive;padding:0 12px;text-shadow:none;color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"),linear-gradient(105deg,#b9853f,#fff0b8 28%,#c8974c 46%,#fff8d6 64%,#b07a35) ;background-size:220px,220% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 1px #5b2a5a99)}
 @keyframes foil{to{background-position:0 0,100% 0}}
 #vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 50%,#2a0f3599)}
 .bar{position:fixed;left:0;right:0;top:0;height:7vh;background:#1d0b24;z-index:2;pointer-events:none;transform:translateY(-100%);transition:transform 1s ease}
 .bar.low{top:auto;bottom:0;transform:translateY(100%)}
-.cine .bar{transform:none}
+.bar,#vignette{display:none}
+body.done #panel{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:6px 14px}
+body.done #panel h2{font-size:17px}
+body.done #panel p{font-size:14px}
+body{isolation:isolate}
+body:not(.intro) #moon,#stars{z-index:-1}
+*{-webkit-tap-highlight-color:transparent}
+#moon{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#moon::after{content:"";position:absolute;inset:-45px -35px -55px -65px;border-radius:50%}
+#moon:focus:not(:focus-visible){outline:none}
+#panel{top:auto;bottom:calc(104px + env(safe-area-inset-bottom,0px));max-height:44vh;padding:8px 16px;line-height:1.3}
+#panel h2{font-size:19px}
+#panel p{font-size:16px}
+#panel button{margin-top:6px;padding:6px 20px}
 h1,#panel{z-index:3}
 #letter{z-index:5}
 #letter article{background-color:#ecd9b4;background-size:100% 100%;box-shadow:none;color:#3f2418;text-shadow:0 0 1px #3f241855;font-family:'IM Fell English',serif}
 #close{text-shadow:none}
 #panel[hidden]{display:none}
 #night{display:none}
-body::before,#stars,#moon{transition:opacity 2.5s,top 2.5s,right 2.5s,scale 2.5s}
+body::before,#stars,#moon{transition:opacity 1s,top 1.2s,right 1.2s,scale 1.2s}
 html{background:#140a22}
 body{transition:background-color 2s}
 body.intro{background:#140a22}
@@ -66,19 +79,19 @@ body.intro #moon{top:30vh;right:calc(50% - 45px);scale:1.6;pointer-events:none}
 body.intro.moonrise #moon{opacity:1;pointer-events:auto;cursor:pointer;z-index:4;animation:pulse 2.4s ease-in-out infinite}
 body.intro.starry #stars{opacity:1}
 @keyframes pulse{50%{filter:drop-shadow(0 0 38px #ffe7b0)}}
-#story{position:fixed;left:28px;right:28px;top:56vh;z-index:4;text-align:center;font:italic 28px/1.4 'IM Fell English',serif;color:#fbe9f2;opacity:0;translate:0 10px;transition:opacity .9s,translate .9s;pointer-events:none}
+#story{position:fixed;left:28px;right:28px;top:56vh;z-index:4;text-align:center;font:italic 28px/1.4 'IM Fell English',serif;color:#fbe9f2;opacity:0;translate:0 10px;transition:opacity .3s,translate .3s;pointer-events:none}
 #story.show{opacity:1;translate:0}
 </style>
 </head>
 <body class="intro">
 <div id="letter" hidden>
 <button id="seal" aria-label="Break the seal and open the letter"><span>for you</span><i>N</i></button>
-<article><p id="to"></p><p id="body"></p><p>Happy new year,</p><p id="from"></p><button id="close">Fold it back</button></article>
+<article><p id="to"></p><p id="body"></p><p>With Love, </p><p id="from"></p><button id="close">Fold it back</button></article>
 </div>
 <div id="vignette"></div><div class="bar"></div><div class="bar low"></div>
 <div id="stars"></div><div id="moon" role="button" tabindex="0" aria-label="The moon"></div>
 <p id="story" aria-live="polite"></p>
-<h1 id="title">The Fairy Garden</h1>
+<h1 id="title">Pretty Little Wishes</h1>
 <div id="panel" aria-live="polite">Waking the fairy…</div>
 <!-- GANTI ISI DI SINI. Jumlah peri dan bunga mengikuti jumlah item di "bunga". -->
 <script type="application/json" id="data">
@@ -97,30 +110,35 @@ body.intro.starry #stars{opacity:1}
   "bunga": [
     {
       "judul": "something I noticed",
-      "teks": "You kept showing up this year, even on the days it would’ve been easier not to."
+      "teks": "No matter how random our conversations got, having you around always meant something to me."
     },
     {
       "judul": "a small thank you",
-      "teks": "For the replies, the laughs, and the times you stayed a little longer than you had to."
+      "teks": "For all the little things you did without knowing how much they meant to me."
     },
     {
       "judul": "my wish for you",
-      "teks": "May 2027 be gentle with you, and loud in all the good ways."
+      "teks": "May 2027 bring you closer to the dreams you've been quietly working towards."
     }
   ],
-  "surat": "I could’ve just typed “happy new year” and hit send. You deserve a bit more effort than that.\n\nI hope the things that wore you out stay behind in 2026. Keep the people who make you laugh, and the plans that still make you excited.\n\nI’m really glad our paths crossed. Let’s have more stories to tell next year.",
+  "surat": "As 2027 begins, I just want to take a moment to say how grateful I am for all the people who have been part of this year. Whether we shared little conversations, silly jokes, random moments, or meaningful memories, each of you has made this year a little more special. \n\n I hope you leave behind everything that made 2026 difficult and carry only the lessons, laughter, and beautiful memories into this new chapter. \n\n Thank you for being here and for making this year what it was. May we all find something wonderful to look forward to, meet good people along the way, and create even more memories worth keeping. \n\n ",
   "lagu": ""
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let DATA;
-try { DATA = JSON.parse(document.getElementById('data').textContent); }
-catch(e){ document.getElementById('story').textContent = 'JSON-nya salah format: cek koma dan tanda kutip.'; document.getElementById('story').classList.add('show'); throw e; }
+try {
+  // toleran terhadap enter di dalam teks dan koma berlebih
+  const raw = document.getElementById('data').textContent.replace(/[\u00a0\u200b\ufeff]/g, ' ').replace(/"(?:[^"\\]|\\.)*"/g, m => m.replace(/\r?\n/g, '\\n')).replace(/,\s*([}\]])/g, '$1');
+  try { DATA = JSON.parse(raw); }
+  catch { DATA = JSON.parse(raw.replace(/([{\[,:]\s*)[\u201c\u201d]/g, '$1"').replace(/[\u201c\u201d](\s*[:,}\]])/g, '"$1')); }
+}
+catch(e){ document.getElementById('panel').hidden = true; document.getElementById('story').textContent = 'JSON salah format: ' + e.message; document.getElementById('story').classList.add('show'); throw e; }
 const N = DATA.bunga.length;
 const $ = s => document.querySelector(s), T = THREE, V = (x,y,z) => new T.Vector3(x,y,z);
 const R = new T.WebGLRenderer({antialias:true, alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio, 2)); document.body.prepend(R.domElement);
+R.setPixelRatio(Math.min(devicePixelRatio, 1.5)); document.body.prepend(R.domElement);
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(45, 1, .1, 100);
 scene.add(new T.HemisphereLight(0xfff0fa, 0x9b6fc0, .85));
 const sun = new T.DirectionalLight(0xffe2b8, .7); sun.position.set(3,5,4); scene.add(sun);
@@ -243,6 +261,7 @@ function sound(){
 // jejak debu peri & kelopak jatuh
 const sparks = [];
 function spark(pos, color=0xfff1a8){
+  if(sparks.length > 60) return;
   const s = glow(color, .12+Math.random()*.2); s.position.copy(pos);
   s.userData = {life:1, v:V((Math.random()-.5)*.8, (Math.random()-.5)*.8, 0)}; scene.add(s); sparks.push(s);
 }
@@ -268,24 +287,25 @@ Promise.resolve(DATA).then(d => {
 
 const hidden = [jar, fairy, dustPts, ...court, ...flowers, ...falling];
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function say(text, ms=2600){
+async function say(text, ms=1700){
   const line = $('#story'); line.textContent = text; line.classList.add('show');
-  await wait(ms); line.classList.remove('show'); await wait(900);
+  await new Promise(done => { const next = () => { clearTimeout(timer); removeEventListener('pointerdown', next); done(); }; const timer = setTimeout(next, ms); setTimeout(() => addEventListener('pointerdown', next), 200); });
+  line.classList.remove('show'); await wait(250);
 }
 async function intro(){
   stage = 'intro'; hidden.forEach(o => o.visible = false); jar.position.y = -9;
   $('#title').textContent = ''; $('#panel').hidden = true;
-  await wait(1400);
+  await wait(300);
   for(const line of D.pembuka) await say(line);
-  const moon = $('#moon'); document.body.classList.add('moonrise'); await wait(1800);
+  const moon = $('#moon'); document.body.classList.add('moonrise'); await wait(500);
   $('#story').textContent = 'Touch the moon.'; $('#story').classList.add('show');
   const go = async () => {
     moon.onclick = moon.onkeydown = null; sound(); chime(); navigator.vibrate?.(60);
-    $('#story').classList.remove('show'); document.body.classList.add('starry'); await wait(1400);
-    for(const line of D.setelahBulan) await say(line, 2800);
+    $('#story').classList.remove('show'); document.body.classList.add('starry'); await wait(300);
+    for(const line of D.setelahBulan) await say(line);
     document.body.classList.remove('intro');
     hidden.forEach(o => o.visible = true); stage = 'jar';
-    await wait(2200);
+    await wait(700);
     $('#title').textContent = `For ${D.penerima}`; $('#panel').hidden = false;
     panel('They’re fast asleep', 'Tap the jar three times to wake them.', 'Tap the jar', tapJar);
   };
@@ -299,7 +319,7 @@ function tapJar(){
   for(let i=0;i<14;i++) spark(V((Math.random()-.5)*1.4, Math.random()*1.6-.8, 1));
   if(++taps < 3) return panel('She’s waking up', taps === 1 ? 'Two more.' : 'One more.', 'Tap the jar', tapJar);
   stage = 'out'; panel('There she is', 'Follow her to the garden.');
-  setTimeout(() => { stage = 'garden'; $('#title').textContent = 'The Fairy Garden'; panel(`${N} flowers`, 'Each one is holding something for you. Tap a bud.', 'Open a flower', nextFlower); }, 2600);
+  setTimeout(() => { stage = 'garden'; $('#title').textContent = 'Happy New Year! '; panel(`${N} flowers`, 'Each one is holding something for you. Tap a bud.', 'Open a flower', nextFlower); }, 1500);
 }
 const nextFlower = () => bloom(flowers.map((_,i) => i).find(i => !seen.has(i)));
 function bloom(i){
@@ -317,12 +337,12 @@ function wish(){
   b.onclick = () => {
     butterfly = new T.Group(); butterfly.wings = [1,-1].map(s => { const w = wings[s>0?0:1].clone(); w.children[0].material = new T.MeshBasicMaterial({color:0xff6fc0, side:T.DoubleSide}); butterfly.add(w); return w; });
     butterfly.position.set(0,-7.5,1); scene.add(butterfly);
-    stage = 'fly'; panel('Up it goes', 'She’s carrying it to the sky.'); setTimeout(end, 3000);
+    stage = 'fly'; panel('Up it goes', 'She’s carrying it to the sky.'); setTimeout(end, 2000);
   };
 }
 function end(){
-  stage = 'end'; finale = true; chime(); scene.remove(butterfly);
-  $('#title').replaceChildren(el('small','Happy New Year 2027'), el('b', D.penerima), el('small', `from ${D.pengirim}`));
+  stage = 'end'; finale = true; chime(); document.body.classList.add('done'); scene.remove(butterfly);
+  $('#title').replaceChildren(el('small','Happy New Year 2027'), el('b', D.penerima));
   panel('There’s one more thing', 'A letter, sealed for you.', 'Open the letter', openLetter);
 }
 function paper(){
@@ -351,7 +371,7 @@ function openLetter(){
   if(!sheet.style.backgroundImage){ sheet.style.backgroundImage = `url(${paper()})`; sheet.style.clipPath = deckle(); }
   const o = $('#letter'); o.hidden = false; o.className = ''; $('#seal i').textContent = D.penerima[0];
   $('#seal').onclick = () => { o.className = 'open'; chime(); };
-  $('#to').textContent = `Dear ${D.penerima},`; $('#body').textContent = D.surat; $('#from').textContent = D.pengirim;
+  $('#to').textContent = `To ${D.penerima},`; $('#body').textContent = D.surat; $('#from').textContent = D.pengirim;
   $('#close').onclick = () => { o.hidden = true; panel('The sky is yours', 'Tap anywhere above to set off fireworks.', 'Read the letter again', openLetter); };
 }
 
@@ -372,9 +392,9 @@ let dist = 20, swing = 0;
   const inJar = stage === 'load' || stage === 'intro' || stage === 'jar';
   if(stage !== 'intro') jar.position.y += (0-jar.position.y)*dt*1.6;
   const close = stage === 'garden' && t < focusUntil, base = Math.max(8, 5/cam.aspect);
-  if(close) goal.set(focus.position.x*.7, focus.position.y-.3, 0); else goal.set(0, inJar ? -.7 : finale ? -6 : -7, 0);
+  if(close) goal.set(focus.position.x*.5, focus.position.y-.6, 0); else goal.set(0, inJar ? -.7 : finale ? -5.6 : -6.35, 0);
   look.lerp(goal, dt*(stage === 'out' ? 1.1 : 1.8));
-  const zoom = stage === 'load' ? 1.6 : stage === 'jar' ? 1-taps*.09 : stage === 'out' ? 1.2 : close ? .66 : finale ? 1.12 : 1;
+  const zoom = stage === 'load' ? 1.6 : stage === 'jar' ? 1-taps*.09 : stage === 'out' ? 1.2 : close ? .84 : finale ? 1.12 : 1;
   dist += (base*zoom-dist)*dt*1.3;
   const orbit = stage === 'out' ? .9 : stage === 'fly' ? .6 : Math.sin(t*.25)*.07;
   swing += (orbit-swing)*dt*1.2;
@@ -384,7 +404,7 @@ let dist = 20, swing = 0;
   if(taps >= 3 && lid.position.y < 8){ lid.position.y += dt*5; lid.position.x += dt*1.5; lid.rotation.z -= dt*5; }
   const home = inJar ? V(Math.sin(t*2)*.35, Math.sin(t*3)*.3-.2, 0) : V(Math.sin(t)*1.5, (finale ? -3.5 : -4.2)+Math.sin(t*2)*.3, .8);
   if(stage === 'garden' && touch && performance.now() < touchUntil) home.copy(touch).setZ(1);
-  if(stage !== 'intro' && Math.random() < .5) spark(fairy.position);
+  if(stage !== 'intro' && Math.random() < .2) spark(fairy.position);
   for(let i=sparks.length-1;i>=0;i--){ const p = sparks[i]; p.userData.life -= dt*1.2; p.position.addScaledVector(p.userData.v, dt); p.material.opacity = p.userData.life; if(p.userData.life <= 0){ scene.remove(p); p.material.dispose(); sparks.splice(i,1); } }
   falling.forEach(m => { m.position.y -= dt*m.userData.s; m.position.x += Math.sin(t+m.userData.s*20)*dt*.3; m.rotation.x += dt*m.userData.s; m.rotation.z += dt*.6; if(m.position.y < -10) m.position.y = 5; });
   fairy.position.lerp(home, dt*2.5);
@@ -393,10 +413,28 @@ let dist = 20, swing = 0;
     const c = inJar ? V(Math.cos(a)*r, Math.sin(a*1.4)*.7-.25, Math.sin(a)*r*.6) : fairy.position.clone().add(V(Math.cos(a)*r, Math.sin(a*1.7)*.8, Math.sin(a)*.8));
     p.position.lerp(c, dt*(2+i*.25));
     p.wings.forEach((w,k) => w.rotation.y = Math.sin(t*20+i)*.8*(k?-1:1));
-    if(stage !== 'intro' && Math.random() < .08) spark(p.position);
+    if(stage !== 'intro' && Math.random() < .025) spark(p.position);
   }); fairy.scale.setScalar(inJar ? .7 : 1);
   wings.forEach((w,i) => w.rotation.y = Math.sin(t*18)*.8*(i?-1:1));
-  flowers.forEach((f,i) => { f.open += (f.target-f.open)*dt*1.8; f.rotation.y = t*.15+i; f.scale.setScalar(fs*(f.target ? 1.08 : 1+Math.sin(t*3+i)*.06)); f.petals.forEach(p => p.rotation.x = .12 + p.userData.spread*f.open); });
+  flowers.forEach((f,i) => { f.open += (f.target-f.open)*dt*1.8; f.rotation.y = t*.15+i;
+    f.home ??= f.position.clone(); f.big ??= 1;
+    if(finale) f.position.lerp(V(f.home.x*.86, -6.2+(f.home.y+6.2)*.85+.2, 0), dt*2);
+    f.big += ((finale ? (N <= 3 ? 1.25 : 1.05) : 1)-f.big)*dt*2;
+    f.scale.setScalar(fs*f.big*(f.target ? 1.08 : 1+Math.sin(t*3+i)*.06)); f.petals.forEach(p => p.rotation.x = .12 + p.userData.spread*f.open); });
+  if(finale){
+    // bunga selalu di ruang kosong antara nama dan kotak teks, di layar ukuran apa pun
+    const top = $('#title').getBoundingClientRect().bottom + 8, bottom = $('#panel').getBoundingClientRect().top - 8;
+    // dibuat jadi buket: bunga besar, saling menempel, di tengah ruang kosong
+    const h = Math.max(80, bottom-top), d = Math.min(innerWidth*.98/(cols-(cols-1)*.14), h/(.72*(rows-1)+.86));
+    flowers.forEach((f,i) => {
+      const row = Math.floor(i/cols), inRow = Math.min(cols, N-row*cols);
+      const x = innerWidth/2 + (i%cols-(inRow-1)/2)*d*.84, y = (top+bottom)/2 + (row-(rows-1)/2)*d*.68;
+      const spot = pointAt({clientX:x, clientY:y}), unit = pointAt({clientX:x, clientY:y+100}).distanceTo(spot)/100;
+      spot.z += row*.35;
+      f.position.lerp(spot, Math.min(1, dt*3));
+      f.scale.setScalar(d/1.75*unit);
+    });
+  }
   if(butterfly && stage === 'fly'){ butterfly.position.y += dt*1.7; butterfly.position.x = Math.sin(t*3)*.7; butterfly.wings.forEach((w,i) => w.rotation.y = Math.sin(t*14)*1*(i?-1:1)); }
   dustPts.rotation.y = Math.sin(t*.1)*.3; dustPts.position.y = Math.sin(t*.5)*.3;
   if(finale && t > nextBoom){ boom(); nextBoom = t+.7; }
